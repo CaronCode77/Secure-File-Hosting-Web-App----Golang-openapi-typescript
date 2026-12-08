@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: secure_file_hosting_golang
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: dev-only-password
+    ports:
+      - "5432:5432"
+    volumes:
+      - golang-postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d secure_file_hosting_golang"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  golang-postgres-data:
